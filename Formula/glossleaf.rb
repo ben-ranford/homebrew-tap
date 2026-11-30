@@ -3,8 +3,8 @@ class Glossleaf < Formula
 
   desc "Add offline vocabulary hints to DRM-free EPUB files"
   homepage "https://github.com/ben-ranford/glossleaf-app"
-  url "https://github.com/ben-ranford/glossleaf-app/releases/download/v0.3.0/glossleaf-0.3.0-py3-none-any.whl"
-  sha256 "c6547d65ec2248e729a17c79e7ac3e12841646db0caead21c98d39d98dd1fae6"
+  url "https://github.com/ben-ranford/glossleaf-app/releases/download/v1.0.0/glossleaf-1.0.0-py3-none-any.whl"
+  sha256 "dd0d07587cf19da015cd549d146b3bb5143374516f7ee5057672d20742f505ee"
   license "MIT"
 
   depends_on "epubcheck"
