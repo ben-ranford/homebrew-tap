@@ -1,9 +1,9 @@
 class Lopper < Formula
   desc "Local-first CLI/TUI for measuring dependency surface area"
   homepage "https://github.com/ben-ranford/lopper"
-  url "https://github.com/ben-ranford/lopper/archive/b68015900cbd6914e95af326af69dfc92a67100d.tar.gz"
-  version "1.8.11"
-  sha256 "93236de2dc03648353bf25a039adb8d04bf8e70a6948d699030526062cb945b6"
+  url "https://github.com/ben-ranford/lopper/archive/989a196f13345f7ff9105a790c6ebbfd30e86384.tar.gz"
+  version "1.8.13"
+  sha256 "fcb8cfce5bb5948847b64c37ef7f79c8658e4ae0fd958cdf219a27e7b375e0e0"
   license "MIT"
 
   depends_on "go" => :build
