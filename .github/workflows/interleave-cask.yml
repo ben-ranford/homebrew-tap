@@ -49,7 +49,7 @@ jobs:
           app=/Applications/Interleave.app
           test -d "$app"
           test ! -L "$app"
-          lipo -verify_arch "$(uname -m)" "$app/Contents/MacOS/InterleaveMac"
+          lipo "$app/Contents/MacOS/InterleaveMac" -verify_arch "$(uname -m)"
           codesign --verify --strict "$app"
           version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
           test "$(interleave --version)" = "Interleave $version"
