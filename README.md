@@ -13,6 +13,12 @@ tap "ben-ranford/tap"
 brew "<formula>"
 ```
 
+## Interleave
+
+Run `brew install ben-ranford/tap/interleave`. On macOS, Homebrew builds the native app from source with Xcode or the Command Line Tools and installs it in **Applications**. Open **Interleave** there, or run `interleave-mac --demo` from Terminal. Use `interleave --demo` for the browser workbench on macOS or Linux.
+
+If you installed the previous formula and Homebrew leaves it linked, run `brew unlink --formula interleave`, then repeat the install. This leaves your workspace history available to the new app.
+
 ## Platform support
 
 CI tests this tap across the following versions:
