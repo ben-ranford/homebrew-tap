@@ -1,6 +1,6 @@
 cask "interleave" do
-  version "1.1.0"
-  sha256 "93b93e48fe002982c0372d793c6b0c326ceb5378d4dd03e3dfd5c30673481199"
+  version "1.2.0"
+  sha256 "8e1d1175a1b512e00b54bcd3a0ea05c57380f7c95a961d4cea91ecc505ecc23a"
 
   on_macos do
     depends_on macos: :sonoma
