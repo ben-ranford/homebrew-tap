@@ -1,0 +1,94 @@
+name: Interleave cask
+
+on:
+  pull_request:
+    paths:
+      - Casks/interleave.rb
+      - Formula/interleave.rb
+      - tap_migrations.json
+      - .github/workflows/interleave-cask.yml
+  push:
+    branches: [main]
+    paths:
+      - Casks/interleave.rb
+      - Formula/interleave.rb
+      - tap_migrations.json
+      - .github/workflows/interleave-cask.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Interleave cask (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Linux sandbox dependency
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Install Interleave
+        run: brew install ben-ranford/tap/interleave
+
+      - name: Verify app bundle and command
+        if: runner.os == 'macOS'
+        run: |
+          app=/Applications/Interleave.app
+          test -d "$app"
+          test ! -L "$app"
+          lipo -verify_arch "$(uname -m)" "$app/Contents/MacOS/InterleaveMac"
+          codesign --verify --strict "$app"
+          version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
+          test "$(interleave --version)" = "Interleave $version"
+          test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = "$version"
+          test -x "$(brew --prefix)/bin/interleave-mac"
+
+      - name: Check bundled demo
+        run: |
+          XDG_STATE_HOME="$(mktemp -d)"
+          export XDG_STATE_HOME
+          trap 'rm -rf "$XDG_STATE_HOME"' EXIT
+          "$(brew --prefix python@3.13)/bin/python3.13" - <<'PYTHON'
+          import json
+          import selectors
+          import subprocess
+          import urllib.request
+
+          with subprocess.Popen(["interleave", "--demo", "--no-browser"],
+                                stdout=subprocess.PIPE, text=True) as host:
+              try:
+                  with selectors.DefaultSelector() as output:
+                      output.register(host.stdout, selectors.EVENT_READ)
+                      assert output.select(timeout=10), "No demo launch URL"
+                      origin, token = host.stdout.readline().strip().split("/#")
+                  request = urllib.request.Request(origin + "/api/state", headers={
+                      "Authorization": "Bearer " + token,
+                      "Origin": origin,
+                  })
+                  with urllib.request.urlopen(request, timeout=5) as response:
+                      state = json.load(response)
+                  assert any(engine["id"] == "fixture-question" for engine in state["engines"])
+              finally:
+                  host.terminate()
+                  host.wait(timeout=5)
+          PYTHON
+
+      - name: Verify uninstall
+        run: |
+          brew uninstall --cask ben-ranford/tap/interleave
+          test ! -L "$(brew --prefix)/bin/interleave"
+          test ! -L "$(brew --prefix)/bin/interleave-mac"
+          test ! -e /Applications/Interleave.app
