@@ -1,11 +1,16 @@
 cask "interleave" do
-  version "1.5.0"
-  sha256 "f1c6630a535e9e893e635d4e8aa0df4f1bc1e7cae7dcd34fed47aa5b8188df1a"
+  version "1.5.1"
+  sha256 arm:          "cd554b8d1f5039060bd9bffb24e3bcd169a6152412d28f7b6f2e5884045d4c71",
+         intel:        "cd554b8d1f5039060bd9bffb24e3bcd169a6152412d28f7b6f2e5884045d4c71",
+         arm64_linux:  "97298227108484cc006359d2f5c518436f82636095195dd8c8fcffb3393932fd",
+         x86_64_linux: "97298227108484cc006359d2f5c518436f82636095195dd8c8fcffb3393932fd"
 
   on_macos do
+    url "https://github.com/ben-ranford/interleave/releases/download/v#{version}/Interleave-#{version}-macOS.zip"
+
     depends_on macos: :sonoma
 
-    app "interleave-#{version}/dist/Interleave.app"
+    app "Interleave.app"
     binary "#{appdir}/Interleave.app/Contents/Resources/host/bin/interleave"
     application = (appdir/"Interleave.app").to_s.shellescape
     command_wrapper "interleave-mac", content: <<~SH
@@ -16,17 +21,11 @@ cask "interleave" do
       exec /usr/bin/open -n #{application} --args "$@"
     SH
 
-    preflight_steps do
-      run "/bin/sh",
-          args:         ["scripts/build-mac-app.sh"],
-          env:          { "INTERLEAVE_MAC_CASK_PYTHON" => "{{HOMEBREW_PREFIX}}/opt/python@3.13/bin/python3.13" },
-          chdir:        "interleave-{{version}}",
-          print_stdout: true
-    end
-
     uninstall quit: "com.github.ben-ranford.interleave"
   end
   on_linux do
+    url "https://github.com/ben-ranford/interleave/archive/refs/tags/v#{version}.tar.gz"
+
     binary "interleave-#{version}/dist/interleave-host/bin/interleave"
 
     preflight_steps do
@@ -37,7 +36,6 @@ cask "interleave" do
     end
   end
 
-  url "https://github.com/ben-ranford/interleave/archive/refs/tags/v#{version}.tar.gz"
   name "Interleave"
   desc "Local workbench for agent conversations and decisions"
   homepage "https://github.com/ben-ranford/interleave"
