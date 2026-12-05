@@ -1,9 +1,9 @@
 cask "interleave" do
-  version "1.5.1"
-  sha256 arm:          "cd554b8d1f5039060bd9bffb24e3bcd169a6152412d28f7b6f2e5884045d4c71",
-         intel:        "cd554b8d1f5039060bd9bffb24e3bcd169a6152412d28f7b6f2e5884045d4c71",
-         arm64_linux:  "97298227108484cc006359d2f5c518436f82636095195dd8c8fcffb3393932fd",
-         x86_64_linux: "97298227108484cc006359d2f5c518436f82636095195dd8c8fcffb3393932fd"
+  version "1.6.0"
+  sha256 arm:          "3087bf9d8986f2e06ea50076cdd397f88cbd465247001e418272ca3dbaf2474b",
+         intel:        "3087bf9d8986f2e06ea50076cdd397f88cbd465247001e418272ca3dbaf2474b",
+         arm64_linux:  "3d9333d35c341af00364dae83b5d903a2a11c459b871519b7a4f8f0df438c37a",
+         x86_64_linux: "3d9333d35c341af00364dae83b5d903a2a11c459b871519b7a4f8f0df438c37a"
 
   on_macos do
     url "https://github.com/ben-ranford/interleave/releases/download/v#{version}/Interleave-#{version}-macOS.zip"
