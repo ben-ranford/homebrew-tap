@@ -49,8 +49,15 @@ jobs:
           app=/Applications/Interleave.app
           test -d "$app"
           test ! -L "$app"
-          lipo "$app/Contents/MacOS/InterleaveMac" -verify_arch "$(uname -m)"
-          codesign --verify --strict "$app"
+          lipo "$app/Contents/MacOS/InterleaveMac" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          assessment="$(LC_ALL=C spctl --assess --type execute --verbose=4 "$app" 2>&1)" || {
+            printf '%s\n' "$assessment" >&2
+            exit 1
+          }
+          printf '%s\n' "$assessment"
+          printf '%s\n' "$assessment" | grep -Fx 'source=Notarized Developer ID'
           version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
           test "$(interleave --version)" = "Interleave $version"
           test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = "$version"
