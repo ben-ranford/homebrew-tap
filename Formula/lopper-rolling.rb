@@ -1,9 +1,9 @@
 class LopperRolling < Formula
   desc "Local-first CLI/TUI for measuring dependency surface area"
   homepage "https://github.com/ben-ranford/lopper"
-  url "https://github.com/ben-ranford/lopper/archive/4ad8165275197bd4cfd386924ebd8c969d33367c.tar.gz"
-  version "rolling-20261207200626-4ad8165"
-  sha256 "1214dfaf829c8bf81f4c5d78bf9acce605c665f6dfbeabbcfbd04eeb1b61219b"
+  url "https://github.com/ben-ranford/lopper/archive/cffbb81fe1e13a3ca09672cb7781c9333f2f11c3.tar.gz"
+  version "rolling-20261207212713-cffbb81"
+  sha256 "1ebeecd50a59f32e634019291b02016cf8499f5af02555510c1b6fa63d34ac78"
   license "MIT"
 
   keg_only :versioned_formula
