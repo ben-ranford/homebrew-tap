@@ -1,6 +1,6 @@
 cask "watt" do
-  version "1.4.5"
-  sha256 "a5e83fc6ea02a7a897ee0244c778387af6e1ab31c35b5485a2ad93fede136f09"
+  version "1.5.2"
+  sha256 "4202fd885fe877a2c433104322aa3e6d1afd3c071f49e06411039169d9adc943"
 
   url "https://github.com/ben-ranford/watt/releases/download/v#{version}/Watt-#{version}.zip"
   name "Watt?"
